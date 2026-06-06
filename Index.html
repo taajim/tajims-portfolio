@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<!-- HTML5 document -->
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <!-- character support -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- responsive support -->
+
+    <title>Tajim Portfolio</title>
+
+    <style>
+
+        /* =====================================================
+           GLOBAL CSS
+        ===================================================== */
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #000000;
+            scroll-behavior: smooth;
+        }
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        nav{
+            width: 100%;
+            background: #6d2323;
+            padding: 20px 60px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* logo */
+
+        .logo{
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        /* menu */
+
+        nav ul{
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a{
+            text-decoration: none;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            transition: 0.4s;
+        }
+
+        /* hover */
+
+        nav ul li a:hover{
+            background: #05a3ec; 
+            color: black;
+        }
+
+        /* =====================================================
+           HERO SECTION
+        ===================================================== */
+
+        .hero{
+            /*height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;*/
+
+            /*background: linear-gradient(to right,#00bcd4,#2196f3);*/
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://lh3.googleusercontent.com/d/160RKokrg4IpTGRAwJF7MUk3KfUppwBjZ');
+            
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            
+            color: white;
+            height: 100vh; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        } 
+
+
+        .hero h1{
+            font-size: 70px;
+            margin-bottom: 20px;
+        }
+
+        .hero p{
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        /* hero button */
+
+        .hero-btn{
+            text-decoration: none;
+            background: white;
+            color: #2196f3;
+            padding: 15px 35px;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.4s;
+        }
+
+        .hero-btn:hover{
+            background: black;
+            color: #00e5ff;
+            transform: scale(1.08);
+        }
+
+        /* =====================================================
+           ABOUT SECTION
+        ===================================================== */
+
+        .about{
+            padding: 90px 50px;
+            text-align: center;
+        }
+
+        .about h2{
+            font-size: 60px;
+            margin-bottom: 50px;
+        }
+
+        /* card container */
+
+        .about-container{
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        /* single card */
+
+        .about-card{
+            width: 220px;
+            background: white;
+            padding: 35px 20px;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .about-card:hover{
+            background: #cfe5ff;
+            transform: translateY(-10px);
+        }
+
+        .about-card h3{
+            margin-bottom: 15px;
+            font-size: 30px;
+        }
+
+        .about-card p{
+            line-height: 1.6;
+        }
+
+        /* detail area */
+
+        .about-detail{
+            display: none;
+            margin-top: 50px;
+        }
+
+        /* detail box */
+
+        .about-detail-box{
+            max-width: 1000px;
+            margin: auto;
+
+            background: white;
+            padding: 50px;
+
+            border-radius: 20px;
+
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+
+            animation: fadeIn 0.5s;
+        }
+
+        .about-detail-box h3{
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .about-detail-box p{
+            line-height: 1.9;
+            font-size: 19px;
+        }
+
+        /* =====================================================
+           SKILLS SECTION
+        ===================================================== */
+
+        .skills{
+            padding: 90px 50px;
+            text-align: center;
+            background: #efefef;
+        }
+
+        .skills h2{
+            font-size: 60px;
+            margin-bottom: 40px;
+        }
+
+        /* top menu */
+
+        .skill-menu{
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* skill button */
+
+        .skill-btn{
+            position: relative;
+
+            background: #2196f3;
+            color: white;
+
+            padding: 15px 25px;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            transition: 0.4s;
+
+            font-weight: bold;
+        }
+
+        /* button hover */
+
+        .skill-btn:hover{
+            background: black;
+            color: #00e5ff;
+            transform: scale(1.05);
+        }
+
+        /* hidden hover box */
+
+        .hover-box{
+
+            display: none;
+
+            position: absolute;
+
+            top: 80px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: 520px;
+
+            background: white;
+
+            color: black;
+
+            padding: 35px;
+
+            border-radius: 20px;
+
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+
+            z-index: 100;
+
+            animation: fadeIn 0.4s;
+        }
+
+        /* show on hover */
+
+        .skill-btn:hover .hover-box{
+            display: block;
+        }
+
+        .hover-box h3{
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .hover-box p{
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        /* skill tags */
+
+        .tags{
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .tags span{
+            background: #00bcd4;
+            color: white;
+
+            padding: 10px 18px;
+
+            border-radius: 30px;
+
+            transition: 0.3s;
+        }
+
+        .tags span:hover{
+            background: black;
+            transform: scale(1.08);
+        }
+
+        /* =====================================================
+           CONTACT SECTION
+        ===================================================== */
+
+        .contact{
+            padding: 90px 20px;
+            text-align: center;
+            background: white;
+        }
+
+        .contact h2{
+            font-size: 60px;
+            margin-bottom: 40px;
+        }
+
+        /* form */
+
+        form{
+            max-width: 700px;
+            margin: auto;
+
+            background: #f5f5f5;
+
+            padding: 50px;
+
+            border-radius: 20px;
+
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* input */
+
+        input,
+        textarea{
+
+            width: 100%;
+
+            padding: 16px;
+
+            margin-bottom: 20px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 10px;
+
+            font-size: 16px;
+
+            transition: 0.3s;
+        }
+
+        /* focus */
+
+        input:focus,
+        textarea:focus{
+
+            border-color: #2196f3;
+
+            outline: none;
+
+            box-shadow: 0 0 10px rgba(33,150,243,0.3);
+        }
+
+        textarea{
+            height: 150px;
+            resize: none;
+        }
+
+        /* submit button */
+
+        button{
+            background: #2196f3;
+            color: white;
+
+            padding: 15px 35px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            transition: 0.4s;
+        }
+
+        button:hover{
+            background: black;
+            color: #00e5ff;
+            transform: scale(1.08);
+        }
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer{
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* =====================================================
+           ANIMATION
+        ===================================================== */
+
+        @keyframes fadeIn{
+
+            from{
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to{
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width:768px){
+
+            nav{
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .hero h1{
+                font-size: 45px;
+            }
+
+            .hero p{
+                font-size: 18px;
+            }
+
+            .about h2,
+            .skills h2,
+            .contact h2{
+                font-size: 40px;
+            }
+
+            .hover-box{
+                width: 320px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+         NAVBAR
+    ===================================================== -->
+
+    <nav>
+
+        <div class="logo">
+            Tajim
+        </div>
+
+        <ul>
+
+            <li><a href="#">Home</a></li>
+
+            <li><a href="#about">About</a></li>
+
+            <li><a href="#skills">Skills</a></li>
+
+            <li><a href="#contact">Contact</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- =====================================================
+         HERO SECTION
+    ===================================================== -->
+
+  <section class="hero">
+
+        <div>
+
+            <h1>Hello, I'm Tajim</h1>
+
+            <p>
+                Web Scraper | SEO Learner | AI Enthusiast
+            </p>
+
+            <a href="#contact" class="hero-btn">
+                Hire Me
+            </a>
+
+        </div>
+
+    </section> 
+
+    
+    <!-- =====================================================
+         ABOUT SECTION
+    ===================================================== -->
+
+    <section class="about" id="about">
+
+        <h2>About Me</h2>
+
+        <div class="about-container">
+
+            <!-- EDUCATION -->
+
+            <div class="about-card" onclick="showAbout('education')">
+
+                <h3>Education</h3>
+
+                <p>
+                    Academic journey and learning process.
+                </p>
+
+            </div>
+
+            <!-- EXPERIENCE -->
+
+            <div class="about-card" onclick="showAbout('experience')">
+
+                <h3>Experience</h3>
+
+                <p>
+                    Freelancing and online work experience.
+                </p>
+
+            </div>
+
+            <!-- STORY -->
+
+            <div class="about-card" onclick="showAbout('story')">
+
+                <h3>My Story</h3>
+
+                <p>
+                    Personal growth and learning journey.
+                </p>
+
+            </div>
+
+            <!-- DAILY LIFE -->
+
+            <div class="about-card" onclick="showAbout('daily')">
+
+                <h3>Daily Life</h3>
+
+                <p>
+                    Productivity and learning habits.
+                </p>
+
+            </div>
+
+            <!-- FUTURE -->
+
+            <div class="about-card" onclick="showAbout('future')">
+
+                <h3>Future Goals</h3>
+
+                <p>
+                    AI, freelancing and technology goals.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- detail -->
+
+        <div class="about-detail" id="aboutDetail">
+
+            <div id="aboutContent"></div>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================================
+         SKILLS SECTION
+    ===================================================== -->
+
+    <section class="skills" id="skills">
+
+    <h2>My Skills</h2>
+
+    <div class="skill-menu">
+
+        <!-- =====================================================
+             WEB SCRAPING
+        ===================================================== -->
+
+        <div class="skill-btn" onclick="openSkill('scraping')">
+
+            Web Scraping
+
+        </div>
+
+        <!-- =====================================================
+             SEO
+        ===================================================== -->
+
+        <div class="skill-btn" onclick="openSkill('seo')">
+
+            SEO
+
+        </div>
+
+        <!-- =====================================================
+             DATA ENTRY
+        ===================================================== -->
+
+        <div class="skill-btn" onclick="openSkill('data')">
+
+            Data Entry
+
+        </div>
+
+        <!-- =====================================================
+             AI
+        ===================================================== -->
+
+        <div class="skill-btn" onclick="openSkill('ai')">
+
+            AI Learning
+
+        </div>
+
+        <!-- =====================================================
+             FREELANCING
+        ===================================================== -->
+
+        <div class="skill-btn" onclick="openSkill('freelance')">
+
+            Freelancing
+
+        </div>
+
+        <!-- =====================================================
+             PROGRAMMING
+        ===================================================== -->
+
+        <div class="skill-btn" onclick="openSkill('programming')">
+
+            Programming
+
+        </div>
+
+    </div>
+
+    <!-- =====================================================
+         SKILL DETAIL AREA
+    ===================================================== -->
+
+    <div class="skill-detail" id="skillDetail">
+
+        <div id="skillContent"></div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+ADD THIS CSS INSIDE <style>
+===================================================== -->
+
+<style>
+
+/* detail section */
+
+.skill-detail{
+
+    display: none;
+
+    margin-top: 50px;
+}
+
+/* detail box */
+
+.skill-detail-box{
+
+    max-width: 1100px;
+
+    margin: auto;
+
+    background: white;
+
+    padding: 50px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+
+    animation: fadeIn 0.4s;
+}
+
+/* heading */
+
+.skill-detail-box h3{
+
+    font-size: 40px;
+
+    margin-bottom: 20px;
+}
+
+/* paragraph */
+
+.skill-detail-box p{
+
+    font-size: 18px;
+
+    line-height: 1.8;
+
+    margin-bottom: 30px;
+}
+
+/* tags */
+
+.skill-tags{
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-bottom: 35px;
+}
+
+.skill-tags span{
+
+    background: #00bcd4;
+
+    color: white;
+
+    padding: 12px 20px;
+
+    border-radius: 30px;
+
+    transition: 0.3s;
+}
+
+.skill-tags span:hover{
+
+    background: black;
+
+    transform: scale(1.08);
+}
+
+/* fiverr button */
+
+.fiverr-btn{
+
+    display: inline-block;
+
+    text-decoration: none;
+
+    background: #1dbf73;
+
+    color: white;
+
+    padding: 15px 30px;
+
+    border-radius: 10px;
+
+    margin-bottom: 35px;
+
+    transition: 0.4s;
+}
+
+.fiverr-btn:hover{
+
+    background: black;
+
+    color: #1dbf73;
+}
+
+/* image gallery */
+
+.skill-images{
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+}
+
+/* image */
+
+.skill-images img{
+
+    width: 280px;
+
+    border-radius: 15px;
+
+    transition: 0.4s;
+}
+
+/* image hover */
+
+.skill-images img:hover{
+
+    transform: scale(1.05);
+
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+</style>
+
+<!-- =====================================================
+ADD THIS JAVASCRIPT BEFORE </body>
+===================================================== -->
+
+<script>
+
+/* =====================================================
+OPEN SKILL DETAILS
+===================================================== */
+
+function openSkill(type){
+
+    let detail = document.getElementById("skillDetail");
+
+    let content = document.getElementById("skillContent");
+
+    detail.style.display = "block";
+
+    /* =====================================================
+       WEB SCRAPING
+    ===================================================== */
+
+    if(type === "scraping"){
+
+        content.innerHTML = `
+
+        <div class="skill-detail-box">
+
+            <h3>Web Scraping</h3>
+
+            <p>
+                Experienced in collecting website data,
+                lead generation, business information extraction
+                and automation workflows for clients.
+            </p>
+
+            <div class="skill-tags">
+
+                <span>Lead Generation</span>
+
+                <span>Business Scraping</span>
+
+                <span>Website Data</span>
+
+                <span>Automation</span>
+
+                <span>Data Extraction</span>
+
+            </div>
+
+            <a href="https://www.fiverr.com/tajim_mahmud"
+               target="_blank"
+               class="fiverr-btn">
+
+               Visit My Fiverr
+
+            </a>
+
+            <div class="skill-images">
+
+                <img src="https://picsum.photos/400/250?1">
+
+                <img src="https://picsum.photos/400/250?2">
+
+                <img src="https://picsum.photos/400/250?3">
+
+            </div>
+
+        </div>
+
+        `;
+    }
+
+    /* =====================================================
+       SEO
+    ===================================================== */
+
+    else if(type === "seo"){
+
+        content.innerHTML = `
+
+        <div class="skill-detail-box">
+
+            <h3>SEO</h3>
+
+            <p>
+                Learning SEO optimization,
+                keyword research and ranking improvement.
+            </p>
+
+            <div class="skill-tags">
+
+                <span>Keyword Research</span>
+
+                <span>On Page SEO</span>
+
+                <span>Optimization</span>
+
+                <span>SEO Basics</span>
+
+            </div>
+
+            <a href="https://www.fiverr.com/tajim_mahmud"
+               target="_blank"
+               class="fiverr-btn">
+
+               Visit My Fiverr
+
+            </a>
+
+            <div class="skill-images">
+
+                <img src="https://picsum.photos/400/250?4">
+
+                <img src="https://picsum.photos/400/250?5">
+
+                <img src="https://picsum.photos/400/250?6">
+
+            </div>
+
+        </div>
+
+        `;
+    }
+
+    /* =====================================================
+       DATA ENTRY
+    ===================================================== */
+
+    else if(type === "data"){
+
+        content.innerHTML = `
+
+        <div class="skill-detail-box">
+
+            <h3>Data Entry</h3>
+
+            <p>
+                Accurate and organized data management experience
+                using spreadsheets and online tools.
+            </p>
+
+            <div class="skill-tags">
+
+                <span>Excel</span>
+
+                <span>Google Sheets</span>
+
+                <span>Typing</span>
+
+                <span>Data Organization</span>
+
+            </div>
+
+            <a href="https://www.fiverr.com/tajim_mahmud"
+               target="_blank"
+               class="fiverr-btn">
+
+               Visit My Fiverr
+
+            </a>
+
+            <div class="skill-images">
+
+                <img src="https://picsum.photos/400/250?7">
+
+                <img src="https://picsum.photos/400/250?8">
+
+                <img src="https://picsum.photos/400/250?9">
+
+            </div>
+
+        </div>
+
+        `;
+    }
+
+    /* =====================================================
+       AI
+    ===================================================== */
+
+    else if(type === "ai"){
+
+        content.innerHTML = `
+
+        <div class="skill-detail-box">
+
+            <h3>AI Learning</h3>
+
+            <p>
+                Exploring AI tools, automation systems
+                and modern technologies.
+            </p>
+
+            <div class="skill-tags">
+
+                <span>AI Tools</span>
+
+                <span>Automation</span>
+
+                <span>ChatGPT</span>
+
+                <span>Problem Solving</span>
+
+            </div>
+
+            <a href="https://www.fiverr.com/tajim_mahmud"
+               target="_blank"
+               class="fiverr-btn">
+
+               Visit My Fiverr
+
+            </a>
+
+            <div class="skill-images">
+
+                <img src="https://picsum.photos/400/250?10">
+
+                <img src="https://picsum.photos/400/250?11">
+
+                <img src="https://picsum.photos/400/250?12">
+
+            </div>
+
+        </div>
+
+        `;
+    }
+
+    /* =====================================================
+       FREELANCING
+    ===================================================== */
+
+    else if(type === "freelance"){
+
+        content.innerHTML = `
+
+        <div class="skill-detail-box">
+
+            <h3>Freelancing</h3>
+
+            <p>
+                Experience in client communication,
+                project delivery and remote work management.
+            </p>
+
+            <div class="skill-tags">
+
+                <span>Client Handling</span>
+
+                <span>Communication</span>
+
+                <span>Project Delivery</span>
+
+                <span>Remote Work</span>
+
+            </div>
+
+            <a href="www.fiverr.com/users/tajim_mahmud/"
+               target="_blank"
+               class="fiverr-btn">
+
+               Visit My Fiverr
+
+            </a>
+
+            <div class="skill-images">
+
+                <img src="https://picsum.photos/400/250?13">
+
+                <img src="https://picsum.photos/400/250?14">
+
+                <img src="https://picsum.photos/400/250?15">
+
+            </div>
+
+        </div>
+
+        `;
+    }
+
+    /* =====================================================
+       PROGRAMMING
+    ===================================================== */
+
+    else if(type === "programming"){
+
+        content.innerHTML = `
+
+        <div class="skill-detail-box">
+
+            <h3>Programming</h3>
+
+            <p>
+                Building technical skills using HTML,
+                CSS and Java programming concepts.
+            </p>
+
+            <div class="skill-tags">
+
+                <span>HTML</span>
+
+                <span>CSS</span>
+
+                <span>Java</span>
+
+                <span>GUI Projects</span>
+
+            </div>
+
+            <a href="https://www.fiverr.com/tajim_mahmud"
+               target="_blank"
+               class="fiverr-btn">
+
+               Visit My Fiverr
+
+            </a>
+
+            <div class="skill-images">
+
+                <img src="https://lh3.googleusercontent.com/d/160RKokrg4IpTGRAwJF7MUk3KfUppwBjZ" alt="Portfolio Background">
+
+                <img src="https://picsum.photos/400/250?17">
+
+                <img src="https://picsum.photos/400/250?18">
+
+            </div>
+
+        </div>
+
+        `;
+    }
+
+}
+
+</script>
+
+    <!-- =====================================================
+         CONTACT SECTION
+    ===================================================== -->
+
+    <section class="contact" id="contact">
+
+        <h2>Contact Tajim</h2>
+
+        <form>
+
+            <input type="text"
+                   placeholder="Enter Your Name"
+                   required>
+
+            <input type="email"
+                   placeholder="Enter Your Email"
+                   required>
+
+            <input type="tel"
+                   placeholder="Enter Your Phone Number">
+
+            <textarea placeholder="Write Your Message"></textarea>
+
+            <button type="submit">
+                Submit Appointment
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer>
+
+        <p>
+            © 2026 Tajim Mahmud | All Rights Reserved
+        </p>
+
+    </footer>
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        /* show about details */
+
+        function showAbout(type){
+
+            let detail = document.getElementById("aboutDetail");
+
+            let content = document.getElementById("aboutContent");
+
+            detail.style.display = "block";
+
+            /* EDUCATION */
+
+            if(type === "education"){
+
+                content.innerHTML = `
+
+                <div class="about-detail-box">
+
+                    <h3>Education</h3>
+
+                    <p>
+                        I am continuously improving both academic and
+                        practical technology skills. Alongside studies,
+                        I spend time learning web scraping, SEO,
+                        AI tools, programming and freelancing systems.
+                        I believe real learning happens through building,
+                        experimenting and solving real problems.
+                    </p>
+
+                </div>
+
+                `;
+            }
+
+            /* EXPERIENCE */
+
+            else if(type === "experience"){
+
+                content.innerHTML = `
+
+                <div class="about-detail-box">
+
+                    <h3>Experience</h3>
+
+                    <p>
+                        I have practical experience working with
+                        web scraping, lead generation,
+                        business data collection and freelance clients.
+                        I also worked on Java GUI projects,
+                        presentations, portfolio design
+                        and remote online services.
+                    </p>
+
+                </div>
+
+                `;
+            }
+
+            /* STORY */
+
+            else if(type === "story"){
+
+                content.innerHTML = `
+
+                <div class="about-detail-box">
+
+                    <h3>My Story</h3>
+
+                    <p>
+                        I started learning digital skills from curiosity.
+                        At first many things felt difficult,
+                        but I improved slowly through consistency.
+                        Every project taught me something new.
+                        I enjoy learning modern technologies
+                        and building useful things step by step.
+                    </p>
+
+                </div>
+
+                `;
+            }
+
+            /* DAILY */
+
+            else if(type === "daily"){
+
+                content.innerHTML = `
+
+                <div class="about-detail-box">
+
+                    <h3>Daily Life</h3>
+
+                    <p>
+                        My daily routine focuses on learning,
+                        practicing and improving my skills.
+                        One important lesson I follow is:
+                        consistency matters more than motivation.
+                        Small improvements every day
+                        create big results over time.
+                    </p>
+
+                </div>
+
+                `;
+            }
+
+            /* FUTURE */
+
+            else if(type === "future"){
+
+                content.innerHTML = `
+
+                <div class="about-detail-box">
+
+                    <h3>Future Goals</h3>
+
+                    <p>
+                        My goal is to become highly skilled in AI,
+                        automation and modern data technologies.
+                        I want to grow as a freelancer,
+                        build useful digital products
+                        and create impactful technology solutions.
+                    </p>
+
+                </div>
+
+                `;
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
